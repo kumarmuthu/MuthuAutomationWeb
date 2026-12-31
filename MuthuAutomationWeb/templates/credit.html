@@ -4,8 +4,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Credits - MuthuAutomationWeb</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.7.2/socket.io.js"></script>
+    <!-- Styles are kept inside the app (static/app.css), so the page works with no internet. -->
+    <link rel="stylesheet" href="/static/app.css">
+    <!-- Socket.IO: the copy inside the app first; the internet copy only when that file is not there. -->
+    <script src="/static/socket.io.min.js"></script>
+    <script>window.io || document.write('<script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.7.2/socket.io.js"><\/script>');</script>
     <style>
         body { -webkit-tap-highlight-color: transparent; }
         .glass { background: rgba(255, 255, 255, 0.9); backdrop-filter: blur(10px); }
@@ -79,7 +82,8 @@
     </nav>
 
     <script>
-        const socket = io();
+        // With no Socket.IO file at all the page still shows; only the live values stay still.
+        const socket = (typeof io === 'function') ? io() : { on: function () {} };
         const statusDot = document.getElementById('socket-status');
         socket.on('connect', () => {
             statusDot.classList.remove('bg-red-500');
